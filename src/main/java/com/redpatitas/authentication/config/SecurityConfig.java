@@ -71,6 +71,7 @@ public class SecurityConfig {
 						.requestMatchers("/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/register").permitAll()
 						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/error").permitAll()
+						.requestMatchers("/api/v1/admin/users/internal/**").permitAll()
 						.requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
 						.requestMatchers("/api/v1/users/internal/**").permitAll()
 						.anyRequest().authenticated())
@@ -110,7 +111,7 @@ public class SecurityConfig {
 			config.setAllowedOrigins(origins);
 		}
 		config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-		config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Trace-Id"));
+		config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Trace-Id", "X-Internal-API-Key"));
 		config.setExposedHeaders(List.of("X-Trace-Id"));
 		config.setAllowCredentials(true);
 		config.setMaxAge(3600L);
